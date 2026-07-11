@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmanDigital - Edukasi Cyber Security</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+        
+        /* --- NAVIGATION --- */
+        nav {
+            background-color: #1e293b;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid #334155;
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav ul li {
+            margin-left: 20px;
+        }
+        nav ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        nav ul li a:hover {
+            color: #38bdf8;
+            background-color: #1e293b;
+        }
+        nav ul li a.active-link {
+            color: #38bdf8;
+            background-color: #0f172a;
+            border-bottom: 2px solid #38bdf8;
+        }
+
+        /* --- HERO SECTION --- */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-bottom: 2px solid #334155;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* --- CONTAINER --- */
+        .container {
+            max-width: 1000px;
+            margin: 2.5rem auto;
+            padding: 0 1.5rem;
+        }
+
+        /* --- SECTION CARD & TAB SYSTEM --- */
+        .tab-content {
+            display: none; /* Sembunyikan semua section secara default */
+            background: #1e293b;
+            padding: 2.5rem;
+            border-radius: 12px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid #334155;
+        }
+        
+        /* Aktifkan tab terpilih */
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: #38bdf8;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #38bdf8;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        /* --- SUB-NAVIGATION (ARTIKEL & SIMULASI) --- */
+        .sub-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .sub-btn {
+            background-color: #334155;
+            color: #94a3b8;
+            border: 1px solid #475569;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .sub-btn.active-sub {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border-color: #38bdf8;
+        }
+
+        /* --- ARTIKEL CARD --- */
+        .article-view {
+            display: none;
+        }
+        .article-view.active-article {
+            display: block;
+        }
+        .article-view p {
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        /* --- TIPS CARDS --- */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .tips-card {
+            background: #1e293b;
+            padding: 1.5rem;
+            border-left: 4px solid #38bdf8;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 1px solid #334155;
+            border-right: 1px solid #334155;
+            border-bottom: 1px solid #334155;
+            transition: transform 0.2s;
+        }
+        .tips-card:hover {
+            transform: translateY(-5px);
+        }
+        .tips-card h3 {
+            margin-bottom: 0.8rem;
+            color: #38bdf8;
+        }
+        .tips-card p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        /* --- PHISHING SIMULATION --- */
+        .sim-view {
+            display: none;
+        }
+        .sim-view.active-sim {
+            display: block;
+        }
+        .email-box {
+            border: 1px solid #475569;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #0f172a;
+            margin-bottom: 1.5rem;
+        }
+        .email-header {
+            background: #1e293b;
+            padding: 12px 20px;
+            border-bottom: 1px solid #475569;
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+        .email-header strong {
+            color: #cbd5e1;
+        }
+        .email-body {
+            padding: 25px;
+            color: #cbd5e1;
+        }
+        .fake-link {
+            color: #38bdf8;
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .sim-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-danger { background-color: #ef4444; color: white; }
+        .btn-danger:hover { background-color: #dc2626; }
+        .btn-success { background-color: #22c55e; color: #0f172a; }
+        .btn-success:hover { background-color: #16a34a; }
+        
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+            line-height: 1.5;
+        }
+
+        /* --- QUIZ SYSTEM --- */
+        .quiz-option {
+            background: #0f172a;
+            padding: 12px 20px;
+            margin: 10px 0;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #cbd5e1;
+            font-size: 1rem;
+        }
+        .quiz-option:hover {
+            background: #1e293b;
+            border-color: #38bdf8;
+        }
+        #quiz-result {
+            font-weight: bold;
+            margin-top: 20px;
+            color: #38bdf8;
+            font-size: 1.1rem;
+        }
+        .quiz-progress {
+            background-color: #334155;
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .quiz-bar {
+            background-color: #38bdf8;
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            background-color: #1e293b;
+            color: #94a3b8;
+            margin-top: 5rem;
+            border-top: 2px solid #334155;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo" onclick="openTab('beranda')">🔒 AmanDigital</div>
+        <ul>
+            <li><a href="#beranda" class="nav-link active-link" onclick="openTab('beranda')">Beranda</a></li>
+            <li><a href="#artikel" class="nav-link" onclick="openTab('artikel')">Artikel</a></li>
+            <li><a href="#tips" class="nav-link" onclick="openTab('tips')">Tips</a></li>
+            <li><a href="#simulasi" class="nav-link" onclick="openTab('simulasi')">Simulasi</a></li>
+            <li><a href="#kuis" class="nav-link" onclick="openTab('kuis')">Kuis</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO HEADER -->
+    <header id="hero-section">
+        <h1>Security Awareness & Digital Protection</h1>
+        <p>Langkah Kecil untuk Menjaga Data dan Informasi Anda Tetap Aman.</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 0. BERANDA (WELCOME PAGE) -->
+        <section id="beranda" class="tab-content active">
+            <h2>Selamat Datang di AmanDigital</h2>
+            <p style="margin-bottom: 1.5rem; color: #cbd5e1; font-size: 1.1rem;">
+                Meningkatkan kesadaran keamanan digital adalah langkah paling krusial untuk melindungi diri dari berbagai ancaman kejahatan siber. Gunakan menu navigasi di atas untuk menjelajah, membaca materi edukatif, mencoba simulasi mitigasi, atau mengevaluasi pemahaman Anda lewat kuis interaktif.
+            </p>
+            <div class="tips-grid">
+                <div class="tips-card" onclick="openTab('artikel')" style="cursor:pointer;">
+                    <h3>📖 Baca Artikel</h3>
+                    <p>Temukan mengapa data pribadi Anda sangat berharga bagi para pelaku kejahatan siber.</p>
+                </div>
+                <div class="tips-card" onclick="openTab('tips')" style="cursor:pointer;">
+                    <h3>💡 Tips Praktis</h3>
+                    <p>Pelajari 4 langkah fundamental mengamankan akun dan perangkat pribadi Anda.</p>
+                </div>
+                <div class="tips-card" onclick="openTab('simulasi')" style="cursor:pointer;">
+                    <h3>🛡️ Simulasi Phishing</h3>
+                    <p>Latih ketelitian Anda dalam mengidentifikasi pesan-pesan rekayasa sosial berbahaya.</p>
+                </div>
+                <div class="tips-card" onclick="openTab('kuis')" style="cursor:pointer;">
+                    <h3>📝 Evaluasi Kuis</h3>
+                    <p>Ukur tingkat pemahaman keamanan digital Anda melalui kuis interaktif cepat.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. ARTIKEL KEAMANAN -->
+        <section id="artikel" class="tab-content">
+            <h2>Artikel Keamanan</h2>
+            <p style="color: #94a3b8; margin-bottom: 1.5rem;">Pilih artikel di bawah ini untuk mulai membaca:</p>
+            
+            <!-- Sub Navigation Artikel -->
+            <div class="sub-nav">
+                <button class="sub-btn active-sub" id="btn-art1" onclick="openArticle('art1')">Nilai Data Pribadi</button>
+                <button class="sub-btn" id="btn-art2" onclick="openArticle('art2')">Mengenal Rekayasa Sosial</button>
+                <button class="sub-btn" id="btn-art3" onclick="openArticle('art3')">Bahaya Modus .APK</button>
+            </div>
+
+            <!-- Artikel 1 -->
+            <div id="art1" class="article-view active-article">
+                <h3 style="margin-bottom: 1rem; color:#38bdf8;">Mengapa Data Pribadi Kita Menjadi Incaran di Dunia Maya?</h3>
+                <p>Di era digital saat ini, data pribadi seperti nama lengkap, nomor HP, alamat surel, hingga data finansial telah menjadi "mata uang baru" yang sangat berharga bagi para pelaku kejahatan siber.</p>
+                <p>Para peretas mengincar data ini bukan tanpa alasan. Data yang bocor sering kali diperjualbelikan di pasar gelap siber (<em>dark web</em>) atau disalahgunakan untuk tindakan kriminal tingkat lanjut seperti pinjaman online ilegal atas nama korban, pembobolan akun rekening bank, hingga pemerasan digital.</p>
+                <p>Oleh karena itu, menjaga keamanan informasi pribadi bukan lagi sekadar pilihan proteksi individual, melainkan suatu kewajiban demi melindungi hak-hak privasi dan aset material kita di dunia digital.</p>
+            </div>
+
+            <!-- Artikel 2 -->
+            <div id="art2" class="article-view">
+                <h3 style="margin-bottom: 1rem; color:#38bdf8;">Mengenal Phishing: Bahaya Rekayasa Sosial (Social Engineering)</h3>
+                <p>Phishing adalah salah satu metode manipulasi psikologis di mana pelaku mencoba mengelabui korban agar bersedia memberikan informasi sensitif, seperti kata sandi, PIN, kode verifikasi (OTP), atau detail kartu kredit.</p>
+                <p>Teknik ini tidak menyerang sistem komputer dengan kode program yang rumit, melainkan menyerang "kelemahan manusia" dengan memicu emosi tertentu. Pelaku biasanya menyamar sebagai institusi tepercaya, kurir ekspedisi, instansi pemerintah, atau bahkan kerabat dekat.</p>
+                <p>Mereka menciptakan situasi palsu yang mendesak, menegangkan, atau menggiurkan (misalnya ancaman pemblokiran kartu bank atau tawaran hadiah besar) agar korban panik atau terburu-buru mengikuti instruksi tanpa berpikir panjang.</p>
+            </div>
+
+            <!-- Artikel 3 -->
+            <div id="art3" class="article-view">
+                <h3 style="margin-bottom: 1rem; color:#38bdf8;">Waspada Kebocoran Data: Mengapa Modus Berkas .APK Sangat Fatal?</h3>
+                <p>Modus penipuan berkedok pengiriman dokumen melalui berkas dengan ekstensi .APK (aplikasi Android) di WhatsApp kini menjadi salah satu ancaman siber paling fatal yang marak terjadi di Indonesia.</p>
+                <p>Penipu umumnya mengirim pesan bertema pelacakan paket ekspedisi, undangan pernikahan digital, tagihan BPJS, atau surat tilang kepolisian, yang disertai dengan lampiran berkas jahat (misalnya: <code>Foto_Paket.apk</code> atau <code>Undangan.apk</code>).</p>
+                <p>Apabila korban mengunduh dan memasang (*install*) berkas tersebut, aplikasi tersembunyi (spyware/malware) akan tertanam di ponsel pintar korban. Malware ini mampu menyadap lalu lintas SMS untuk mencuri kode OTP m-banking, memantau riwayat ketikan layar ponsel (*keylogger*), hingga menguras saldo rekening bank tanpa disadari oleh pemilik ponsel.</p>
+            </div>
+        </section>
+
+        <!-- 2. TIPS KEAMANAN DIGITAL -->
+        <section id="tips" class="tab-content">
+            <h2>Tips Keamanan Digital</h2>
+            <p style="color: #cbd5e1; margin-bottom: 1.5rem;">Terapkan langkah-langkah praktis dan fundamental berikut untuk meminimalisir risiko peretasan akun Anda:</p>
+            <div class="tips-grid">
+                <div class="tips-card">
+                    <h3>🔐 Password Kuat</h3>
+                    <p>Gunakan minimal 12 karakter kombinasi huruf besar, kecil, angka, dan simbol. Hindari memakai tanggal lahir.</p>
+                </div>
+                <div class="tips-card">
+                    <h3>📱 Aktifkan 2FA</h3>
+                    <p>Gunakan autentikasi dua faktor sebagai lapisan verifikasi ganda di semua platform media sosial dan perbankan Anda.</p>
+                </div>
+                <div class="tips-card">
+                    <h3>🌐 Wi-Fi Publik</h3>
+                    <p>Jangan pernah masuk ke akun sensitif atau melakukan transaksi perbankan ketika terhubung ke Wi-Fi umum gratis.</p>
+                </div>
+                <div class="tips-card">
+                    <h3>🔄 Update Rutin</h3>
+                    <p>Perbarui aplikasi, sistem operasi (OS), dan antivirus secara berkala untuk menambal celah keamanan terbaru.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SIMULASI PHISHING -->
+        <section id="simulasi" class="tab-content">
+            <h2>Simulasi Phishing</h2>
+            <p style="color: #cbd5e1; margin-bottom: 1.5rem;">Uji kepekaan mata dan insting siber Anda dengan melatih mitigasi terhadap 3 skenario penipuan digital di bawah ini:</p>
+            
+            <!-- Sub Navigation Simulasi -->
+            <div class="sub-nav">
+                <button class="sub-btn active-sub" id="btn-sim1" onclick="openSim('sim1')">Kasus 1: Email Bank</button>
+                <button class="sub-btn" id="btn-sim2" onclick="openSim('sim2')">Kasus 2: Berkas .APK Kurir</button>
+                <button class="sub-btn" id="btn-sim3" onclick="openSim('sim3')">Kasus 3: DM Giveaway</button>
+            </div>
+
+            <!-- Simulasi 1 -->
+            <div id="sim1" class="sim-view active-sim">
+                <div class="email-box">
+                    <div class="email-header">
+                        <strong>Dari:</strong> customer-service@bankabc-update-layanan.com <br>
+                        <strong>Kepada:</strong> Anda <br>
+                        <strong>Subjek:</strong> PENTING: Aktivasi Rekening dan Verifikasi Ulang Akun Anda!
+                    </div>
+                    <div class="email-body">
+                        <p>Nasabah Yth,</p>
+                        <br>
+                        <p>Kami mendeteksi aktivitas mencurigakan pada akses e-banking Anda. Segera lakukan verifikasi identitas pribadi, PIN, dan kata sandi Anda dalam waktu 24 jam melalui tautan resmi di bawah ini untuk menghindari pemblokiran kartu debit secara permanen:</p>
+                        <p style="margin: 20px 0;"><span class="fake-link">http://www.bankabc-verifikasicepat.com/secure-login</span></p>
+                        <p>Terima kasih,<br><strong>Customer Service Bank ABC</strong></p>
+                    </div>
+                </div>
+                <div class="sim-buttons">
+                    <button class="btn-danger" onclick="cekPhishing('klik', 'sim1')">Klik Tautan & Masukkan Data</button>
+                    <button class="btn-success" onclick="cekPhishing('abaikan', 'sim1')">Abaikan, Blokir & Laporkan</button>
+                </div>
+                <div id="result-sim1" class="result-box"></div>
+            </div>
+
+            <!-- Simulasi 2 -->
+            <div id="sim2" class="sim-view">
+                <div class="email-box">
+                    <div class="email-header">
+                        <strong>Dari WhatsApp:</strong> +62 813-XXXX-9021 (Foto profil logo ekspedisi terkemuka)<br>
+                        <strong>Subjek Chat:</strong> Paket Belum Sampai
+                    </div>
+                    <div class="email-body">
+                        <p>Selamat siang Kak,</p>
+                        <p>Saya kurir ekspedisi pengiriman barang. Ini ada paket atas nama Kakak tetapi alamatnya tidak terbaca jelas di resi kami. Mohon bantuannya untuk memeriksa detail resi digital paketnya pada berkas di bawah ini ya Kak:</p>
+                        <p style="margin: 20px 0; font-weight: bold; color: #ef4444;">📦 Foto_Resi_Paket_Customer.apk (5.2 MB)</p>
+                        <p>Tolong di-install aplikasinya untuk melihat foto paketan. Terima kasih.</p>
+                    </div>
+                </div>
+                <div class="sim-buttons">
+                    <button class="btn-danger" onclick="cekPhishing('klik', 'sim2')">Unduh & Install File .APK</button>
+                    <button class="btn-success" onclick="cekPhishing('abaikan', 'sim2')">Tolak, Blokir & Hapus Chat</button>
+                </div>
+                <div id="result-sim2" class="result-box"></div>
+            </div>
+
+            <!-- Simulasi 3 -->
+            <div id="sim3" class="sim-view">
+                <div class="email-box">
+                    <div class="email-header">
+                        <strong>Dari Instagram DM:</strong> @official_giveaway_sh0p33 (Akun baru, followers 12, nol postingan)<br>
+                        <strong>Subjek DM:</strong> Selamat Anda Menang Undian Rp10 Juta!
+                    </div>
+                    <div class="email-body">
+                        <p>HALO SOBAT SETIA SHOPEE! 🎉</p>
+                        <br>
+                        <p>Selamat akun Anda terpilih sebagai pemenang acak program loyalitas kupon undian bulanan kami sebesar Rp10.000.000,- gratis tanpa dipungut biaya sepeser pun!</p>
+                        <p>Untuk mengklaim pencairan dana hadiah hari ini, silakan mengisi data nomor HP terdaftar e-wallet Anda beserta kode verifikasi yang masuk ke SMS Anda pada formulir pemenang berikut:</p>
+                        <p style="margin: 20px 0;"><span class="fake-link">https://shopee-undian-gratis-pemenang.blogspot.com/claim</span></p>
+                        <p>Gunakan hak pemenang Anda sebelum hangus dalam 6 jam ke depan!</p>
+                    </div>
+                </div>
+                <div class="sim-buttons">
+                    <button class="btn-danger" onclick="cekPhishing('klik', 'sim3')">Isi Formulir Pencairan Dana</button>
+                    <button class="btn-success" onclick="cekPhishing('abaikan', 'sim3')">Hapus Pesan, Laporkan Akun Palsu</button>
+                </div>
+                <div id="result-sim3" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 4. KUIS KEAMANAN INFORMASI -->
+        <section id="kuis" class="tab-content">
+            <h2>Kuis Keamanan Informasi</h2>
+            <div id="quiz-container">
+                <div class="quiz-progress">
+                    <div class="quiz-bar" id="quiz-bar"></div>
+                </div>
+                <p id="quiz-question" style="font-weight: 600; margin-bottom: 15px; font-size: 1.15rem;">Pertanyaan: Loading...</p>
+                <div id="quiz-options"></div>
+                <div id="quiz-result"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 UNIBA MADURA - Project UAS Security Awareness</p>
+    </footer>
+
+    <!-- INTERACTION LOGIC (JAVASCRIPT) -->
+    <script>
+        // --- LOGIK TAB SINGLE PAGE APPLICATION (SPA) ---
+        function openTab(tabId) {
+            // Sembunyikan semua section tab
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Tampilkan tab yang dipilih
+            const selectedTab = document.getElementById(tabId);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+
+            // Atur visibilitas Hero Header (Hanya muncul saat berada di Beranda)
+            const heroSection = document.getElementById('hero-section');
+            if (tabId === 'beranda') {
+                heroSection.style.display = 'block';
+            } else {
+                heroSection.style.display = 'none';
+            }
+
+            // Ubah highlight menu aktif di navigasi
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if (link.getAttribute('href') === `#${tabId}`) {
+                    link.classList.add('active-link');
+                }
+            });
+
+            // Scroll otomatis ke atas agar perpindahan tab rapi
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- SUB-NAVIGASI UNTUK ARTIKEL ---
+        function openArticle(artId) {
+            const articles = document.querySelectorAll('.article-view');
+            articles.forEach(art => {
+                art.classList.remove('active-article');
+            });
+            document.getElementById(artId).classList.add('active-article');
+
+            const buttons = document.querySelectorAll('#artikel .sub-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active-sub');
+            });
+            document.getElementById('btn-' + artId).classList.add('active-sub');
+        }
+
+        // --- SUB-NAVIGASI UNTUK SIMULASI ---
+        function openSim(simId) {
+            const sims = document.querySelectorAll('.sim-view');
+            sims.forEach(sim => {
+                sim.classList.remove('active-sim');
+            });
+            document.getElementById(simId).classList.add('active-sim');
+
+            const buttons = document.querySelectorAll('#simulasi .sub-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active-sub');
+            });
+            document.getElementById('btn-' + simId).classList.add('active-sub');
+        }
+
+        // --- LOGIK SIMULASI PHISHING ---
+        function cekPhishing(tindakan, skenario) {
+            const resultBox = document.getElementById('result-' + skenario);
+            resultBox.style.display = "block";
+            
+            if (skenario === 'sim1') {
+                if (tindakan === 'klik') {
+                    resultBox.style.backgroundColor = "#fee2e2";
+                    resultBox.style.color = "#ef4444";
+                    resultBox.innerHTML = "❌ <strong>Waspada! Anda Terjebak Phishing.</strong><br>Perhatikan alamat email pengirim (<code>@bankabc-update-layanan.com</code>) yang menggunakan domain tidak resmi dan bukan situs bank ABC yang asli. Perhatikan juga URL tautan yang menggunakan protokol tidak aman HTTP biasa (bukan HTTPS). Bank tidak pernah mengancam pemblokiran rekening mendadak via email non-resmi.";
+                } else {
+                    resultBox.style.backgroundColor = "#dcfce7";
+                    resultBox.style.color = "#22c55e";
+                    resultBox.innerHTML = "✅ <strong>Luar Biasa! Anda Berhasil Mengenali Phishing.</strong><br>Tindakan Anda sangat tepat. Mengabaikan, memblokir pengirim, dan melaporkannya ke pihak berwenang bank mencegah pencurian data kredensial login (username & password) Anda.";
+                }
+            } else if (skenario === 'sim2') {
+                if (tindakan === 'klik') {
+                    resultBox.style.backgroundColor = "#fee2e2";
+                    resultBox.style.color = "#ef4444";
+                    resultBox.innerHTML = "❌ <strong>Bahaya Fatal! Perangkat Anda Terinfeksi Spyware.</strong><br>Jangan pernah menginstal file berekstensi <code>.apk</code> dari pengirim yang tidak dikenal. File ini berisi program berbahaya yang dapat memata-matai SMS Anda, merekam riwayat sentuhan, mencuri kode OTP secara real-time, dan menguras saldo rekening perbankan digital Anda tanpa pemberitahuan.";
+                } else {
+                    resultBox.style.backgroundColor = "#dcfce7";
+                    resultBox.style.color = "#22c55e";
+                    resultBox.innerHTML = "✅ <strong>Pilihan yang Sangat Cerdas & Aman!</strong><br>Tindakan Anda tepat. Kurir resmi tidak pernah mengirim resi atau foto paket dalam bentuk berkas instalasi aplikasi (.APK). Memblokir nomor pengirim dan segera menghapus chat tersebut menjauhkan perangkat Anda dari penyadapan malware pencuri dana.";
+                }
+            } else if (skenario === 'sim3') {
+                if (tindakan === 'klik') {
+                    resultBox.style.backgroundColor = "#fee2e2";
+                    resultBox.style.color = "#ef4444";
+                    resultBox.innerHTML = "❌ <strong>Waspada Penipuan Hadiah Palsu!</strong><br>Akun pengirim DM ini terlihat mencurigakan (tidak bercentang biru/verified, typo di penulisan nama brand, pengikut sedikit). Alamat link formulir klaim juga menggunakan subdomain tidak resmi (<code>blogspot.com</code>). Memasukkan data diri serta kode verifikasi SMS di tautan ini dapat membuat akun e-wallet/media sosial Anda langsung diambil alih pelaku.";
+                } else {
+                    resultBox.style.backgroundColor = "#dcfce7";
+                    resultBox.style.color = "#22c55e";
+                    resultBox.innerHTML = "✅ <strong>Hebat! Anda Mampu Menghindari Scam Media Sosial.</strong><br>Tindakan Anda sangat bijak. Penyelenggara promosi resmi dari platform belanja ternama selalu memberikan pengumuman lewat akun media sosial yang terverifikasi resmi (centang biru), bukan melalui akun rujukan acak berdomain tidak tepercaya.";
+                }
+            }
+        }
+
+        // --- LOGIK KUIS INTERAKTIF ---
+        const kuisData = [
+            {
+                pertanyaan: "1. Apa yang harus dilakukan jika menerima email atau chat dari instansi resmi yang mendesak untuk meminta password Anda?",
+                opsi: [
+                    "A. Langsung memberikan agar masalah cepat terselesaikan.", 
+                    "B. Mengabaikannya, karena pihak instansi resmi asli tidak pernah meminta password melalui pesan pribadi."
+                ],
+                jawabanBenar: 1
+            },
+            {
+                pertanyaan: "2. Manakah protokol tautan (URL) yang menunjukkan enkripsi transfer data paling aman saat Anda melakukan transaksi online?",
+                opsi: [
+                    "A. https://www.tokoresmi.com (HTTPS)", 
+                    "B. http://www.tokoresmi.com (HTTP)"
+                ],
+                jawabanBenar: 0
+            },
+            {
+                pertanyaan: "3. Jika ada nomor WhatsApp tidak dikenal mengirim berkas dengan tulisan 'Undangan_Pernikahan.apk', apa tindakan paling tepat?",
+                opsi: [
+                    "A. Segera mengunduh dan menginstalnya agar tahu siapa yang mengundang.", 
+                    "B. Menghapus berkas pesan tersebut dan memblokir nomor pengirim karena berpotensi malware."
+                ],
+                jawabanBenar: 1
+            },
+            {
+                pertanyaan: "4. Mengapa mengakses akun mobile banking menggunakan koneksi jaringan Wi-Fi publik di tempat umum sangat berisiko?",
+                opsi: [
+                    "A. Karena kuota data internet publik tersebut sering kali lambat.", 
+                    "B. Karena lalu lintas jaringan publik rawan disadap oleh peretas yang berada di jaringan yang sama."
+                ],
+                jawabanBenar: 1
+            },
+            {
+                pertanyaan: "5. Siapa saja yang berhak mengetahui kode OTP (One-Time Password) sekali pakai yang masuk ke SMS ponsel Anda?",
+                opsi: [
+                    "A. Hanya diri kita sendiri sebagai pemilik sah akun tersebut.", 
+                    "B. Pihak customer service bank atau pihak pengirim undian yang menelepon kita secara langsung."
+                ],
+                jawabanBenar: 0
+            }
+        ];
+
+        let indexKuis = 0;
+        let skor = 0;
+
+        function tampilkanKuis() {
+            // Update Progress Bar
+            const progressPercent = (indexKuis / kuisData.length) * 100;
+            document.getElementById('quiz-bar').style.width = progressPercent + '%';
+
+            if (indexKuis < kuisData.length) {
+                const dataSekarang = kuisData[indexKuis];
+                document.getElementById('quiz-question').innerText = dataSekarang.pertanyaan;
+                
+                const opsiContainer = document.getElementById('quiz-options');
+                opsiContainer.innerHTML = "";
+                
+                dataSekarang.opsi.forEach((opsi, idx) => {
+                    const div = document.createElement('div');
+                    div.className = "quiz-option";
+                    div.innerText = opsi;
+                    div.onclick = () => jawabKuis(idx);
+                    opsiContainer.appendChild(div);
+                });
+            } else {
+                document.getElementById('quiz-bar').style.width = '100%';
+                let evaluasiSkor = "";
+                if (skor === kuisData.length) {
+                    evaluasiSkor = "Sempurna! Anda adalah Detektif Siber yang sangat waspada.";
+                } else if (skor >= 3) {
+                    evaluasiSkor = "Bagus! Anda memahami dasar keamanan siber dengan cukup baik.";
+                } else {
+                    evaluasiSkor = "Anda perlu meningkatkan kewaspadaan digital Anda. Baca kembali artikel dan tips kami.";
+                }
+                document.getElementById('quiz-container').innerHTML = `
+                    <h3 style="color:#38bdf8; margin-bottom: 10px;">Kuis Selesai! 🎉</h3>
+                    <p style='margin-top:10px; font-size:1.1rem; color:#cbd5e1;'>Skor Anda: <strong>${skor} / ${kuisData.length} benar.</strong></p>
+                    <p style='margin-top:5px; font-style:italic; color:#94a3b8;'>Evaluasi: ${evaluasiSkor}</p>
+                    <button class="sub-btn" style="margin-top: 20px; background-color: #38bdf8; color: #0f172a;" onclick="ulangKuis()">Ulangi Kuis</button>
+                `;
+            }
+        }
+
+        function jawabKuis(pilihanUser) {
+            if (pilihanUser === kuisData[indexKuis].jawabanBenar) {
+                skor++;
+                alert("Jawaban Anda Benar! 👍");
+            } else {
+                alert("Jawaban Kurang Tepat! ❌");
+            }
+            indexKuis++;
+            tampilkanKuis();
+        }
+
+        function ulangKuis() {
+            indexKuis = 0;
+            skor = 0;
+            // Kembalikan struktur awal kuis-container
+            document.getElementById('quiz-container').innerHTML = `
+                <div class="quiz-progress">
+                    <div class="quiz-bar" id="quiz-bar"></div>
+                </div>
+                <p id="quiz-question" style="font-weight: 600; margin-bottom: 15px; font-size: 1.15rem;">Pertanyaan: Loading...</p>
+                <div id="quiz-options"></div>
+                <div id="quiz-result"></div>
+            `;
+            tampilkanKuis();
+        }
+
+        // Jalankan kuis pertama kali saat halaman dimuat
+        tampilkanKuis();
+    </script>
+</body>
+</html>
